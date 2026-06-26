@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aizaz Aziz — Senior Backend Engineer · Laravel · Node.js · AWS · AI-Assisted Systems</title>
+  <meta name="description" content="Senior backend engineer with 8+ years building scalable, multi-tenant systems on Laravel, Node.js and AWS. Now building AI-assisted ingestion pipelines and tooling.">
+  <meta name="author" content="Aizaz Aziz">
+  <link rel="canonical" href="https://aizaztag.github.io/">
+
+  <!-- Favicon: inline SVG (works immediately, no external file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,Segoe UI,sans-serif' font-weight='800'%3EA%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph (LinkedIn, Slack, Facebook previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aizaztag.github.io/">
+  <meta property="og:title" content="Aizaz Aziz — Senior Backend Engineer">
+  <meta property="og:description" content="Backend engineer with 8+ years building scalable, multi-tenant systems on Laravel, Node.js and AWS. Now building AI-assisted ingestion pipelines and tooling.">
+  <meta property="og:image" content="https://aizaztag.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aizaz Aziz — Senior Backend Engineer">
+  <meta name="twitter:description" content="Laravel · Node.js · AWS · AI-Assisted Systems. 8+ years building scalable backends.">
+  <meta name="twitter:image" content="https://aizaztag.github.io/og-image.png">
+
+  <!--
+    TODO before going public:
+    1. Drop a 1200×630 PNG named "og-image.png" in the repo root (used by LinkedIn / Slack / Twitter previews).
+       Fastest option: take a screenshot of the hero section at 1200×630, or use https://og-image.vercel.app/
+       to generate one. Without this, previews fall back to plain text.
+    2. (Optional) Replace the inline SVG favicon with a real favicon.ico for older browsers.
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-2: #1e293b;
+      --muted: #475569;
+      --muted-2: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --ok: #047857;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: #ecfdf5;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero-eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(4,120,87,0.15);
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+      line-height: 1.1;
+    }
+    .hero .role {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .hero .role strong { color: var(--ink); font-weight: 600; }
+    .hero .pitch {
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+    .hero .pitch strong { color: var(--ink); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--ink-2); text-decoration: none; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--ink); text-decoration: none; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 1.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero-meta a { color: var(--muted); }
+    .hero-meta a:hover { color: var(--ink); }
+    .hero-meta i { color: var(--accent); margin-right: 0.4rem; }
+
+    /* ── Stats row ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 2.25rem 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .stat .num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .stat .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Section ── */
+    .section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.6rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── Currently card ── */
+    .currently {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.6rem 1.8rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .currently-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(37,99,235,0.18);
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .currently .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .currently h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .currently p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-block .skill-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .skill-badge {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0.32rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .skill-badge i { color: var(--accent); margin-right: 0.35rem; font-size: 0.78rem; }
+
+    /* ── Experience ── */
+    .exp-item {
+      position: relative;
+      padding: 1.4rem 0 1.6rem 1.5rem;
+      border-left: 2px solid var(--line);
+      margin-left: 0.5rem;
+    }
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { padding-bottom: 0; }
+    .exp-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.45rem;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+    }
+    .exp-item:first-child::before { top: 0; }
+    .exp-item.current::before { background: var(--ok); }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .exp-company {
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .exp-loc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+    .exp-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.6rem 0 0.7rem;
+    }
+    .tech-tag {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+    }
+    .exp-desc {
+      list-style: none;
+      padding: 0;
+    }
+    .exp-desc li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
+    .exp-desc li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.15s ease;
+    }
+    .project-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .project-card.featured {
+      border-left: 3px solid var(--accent);
+    }
+    .project-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .project-card h3 i { color: var(--accent); font-size: 0.95rem; }
+    .project-card .project-desc {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      margin-bottom: 0.9rem;
+      flex-grow: 1;
+    }
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+    .project-stack span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+    .project-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: auto;
+    }
+
+    /* ── Accomplishments ── */
+    .accomp-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .accomp-list li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .accomp-list li strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+    .accomp-list li p {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+
+    /* ── Education ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+    }
+    .edu-card .edu-name {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .edu-card .edu-detail {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .edu-card .edu-year {
+      font-size: 0.78rem;
+      color: var(--muted-2);
+      margin-top: 0.3rem;
+    }
+
+    /* ── CTA Footer ── */
+    .cta {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .cta h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.015em;
+    }
+    .cta p {
+      color: #cbd5e1;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .cta .btn-primary {
+      background: #fff;
+      color: var(--ink);
+    }
+    .cta .btn-primary:hover { background: #f1f5f9; }
+    .cta .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .cta .btn-secondary:hover { border-color: #fff; }
+
+    .footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.82rem;
+      color: var(--muted-2);
+    }
+
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2rem; }
+      .section { padding: 2rem 0; }
+      .section-title { font-size: 1.25rem; }
+      .currently { grid-template-columns: 1fr; }
+      .exp-header { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">Aizaz Aziz</div>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <!--
+        AVAILABILITY BADGE — toggle when you change job-search status.
+        Hide it by adding style="display:none" on the div below,
+        or change the copy to e.g. "Open to interesting conversations".
+      -->
+      <div class="hero-eyebrow">
+        <span class="dot"></span> Available for senior &amp; staff roles
+      </div>
+      <h1>Aizaz Aziz</h1>
+      <div class="role"><strong>Senior Backend Engineer</strong> &middot; Laravel &middot; Node.js &middot; AWS &middot; AI-Assisted Systems</div>
+      <p class="pitch">
+        Backend engineer with <strong>8+ years</strong> turning slow, fragile services into fast, multi-tenant systems. Shipped APIs serving <strong>50,000+ users</strong> on Laravel and Node.js, cut p95 latency by 35%, and now building AI-assisted ingestion and tooling pipelines on AWS.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:aizaz2117@gmail.com">
+          <i class="fas fa-envelope"></i> Get in touch
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/aizaztag" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/aizaz-aziz-2915aa79" target="_blank" rel="noopener">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span><i class="fas fa-phone"></i> <a href="tel:+923342740707">+92-334-2740707</a></span>
+        <span><i class="fas fa-envelope"></i> <a href="mailto:aizaz2117@gmail.com">aizaz2117@gmail.com</a></span>
+        <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/aizaz-aziz-2915aa79" target="_blank" rel="noopener">linkedin.com/in/aizaz-aziz-2915aa79</a></span>
+        <span><i class="fab fa-github"></i> <a href="https://github.com/aizaztag" target="_blank" rel="noopener">github.com/aizaztag</a></span>
+        <span><i class="fas fa-map-marker-alt"></i> Sindh, Pakistan &middot; Remote</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="num">8+</div>
+          <div class="label">Years engineering</div>
+        </div>
+        <div class="stat">
+          <div class="num">50K+</div>
+          <div class="label">Users served at peak</div>
+        </div>
+        <div class="stat">
+          <div class="num">35%</div>
+          <div class="label">p95 latency reduction</div>
+        </div>
+        <div class="stat">
+          <div class="num">30%</div>
+          <div class="label">Deploy time saved</div>
+        </div>
+      </div>
+
+      <!-- Currently -->
+      <div class="currently">
+        <div class="currently-icon"><i class="fas fa-bolt"></i></div>
+        <div>
+          <div class="label">Currently</div>
+          <h3>Senior Software Engineer at AIME UK (Remote)</h3>
+          <p>Designing a layered import pipeline for multi-tenant SaaS — parse, validate, persist — with chunked streaming, transactional writes, and row-level error reporting. Embedding AI-assisted workflows (Claude Code, code review pre-checks, log triage) into the team&rsquo;s day-to-day engineering loop.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div class="section-title">Core stack</div>
+        <div class="section-sub">What I reach for first</div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="skill-label">Languages &amp; Frameworks</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><i class="fab fa-php"></i>PHP / Laravel</span>
+            <span class="skill-badge"><i class="fab fa-node-js"></i>Node.js / Nest.js</span>
+            <span class="skill-badge">TypeScript</span>
+            <span class="skill-badge"><i class="fab fa-vuejs"></i>Vue.js</span>
+            <span class="skill-badge"><i class="fab fa-react"></i>React / Next.js</span>
+            <span class="skill-badge">Symfony</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Cloud &amp; DevOps</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><i class="fab fa-aws"></i>AWS (EC2, Lambda, S3, RDS)</span>
+            <span class="skill-badge"><i class="fab fa-docker"></i>Docker / Compose</span>
+            <span class="skill-badge"><i class="fas fa-code-branch"></i>GitHub Actions</span>
+            <span class="skill-badge">CI/CD pipelines</span>
+            <span class="skill-badge">Jenkins</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">APIs &amp; Architecture</div>
+          <div class="skill-badges">
+            <span class="skill-badge">REST APIs</span>
+            <span class="skill-badge">Microservices</span>
+            <span class="skill-badge">Event-driven (RabbitMQ)</span>
+            <span class="skill-badge">DDD</span>
+            <span class="skill-badge">System design</span>
+            <span class="skill-badge">Multi-tenancy</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Databases &amp; Performance</div>
+          <div class="skill-badges">
+            <span class="skill-badge">MySQL</span>
+            <span class="skill-badge">MongoDB</span>
+            <span class="skill-badge">Redis (cache, sessions)</span>
+            <span class="skill-badge">Query optimization</span>
+            <span class="skill-badge">Indexing strategy</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">AI &amp; Workflow Tooling</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><i class="fas fa-robot"></i>Claude Code</span>
+            <span class="skill-badge">Google Antigravity IDE</span>
+            <span class="skill-badge">Codex IDE</span>
+            <span class="skill-badge">LLM integrations</span>
+            <span class="skill-badge">Prompt engineering</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Practice &amp; Leadership</div>
+          <div class="skill-badges">
+            <span class="skill-badge">Technical mentorship</span>
+            <span class="skill-badge">Agile / Scrum</span>
+            <span class="skill-badge">Code review culture</span>
+            <span class="skill-badge">Incident response</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIENCE ═══ -->
+    <section class="section" id="experience">
+      <div class="section-head">
+        <div class="section-title">Experience</div>
+        <div class="section-sub">8+ years, backend-heavy full-stack</div>
+      </div>
+
+      <div class="exp-item current">
+        <div class="exp-header">
+          <div><span class="exp-role">Senior Software Engineer</span> &middot; <span class="exp-company">AIME UK</span></div>
+          <div class="exp-date">Aug 2025 &ndash; Present</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> Remote</div>
+        <div class="exp-tech">
+          <span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span>
+          <span class="tech-tag">Multi-tenant SaaS</span><span class="tech-tag">AI tooling</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Designed a layered import pipeline (parse &rarr; validate &rarr; persist) that isolates failures to a single stage, eliminating partial-write incidents and cutting onboarding time for new contributors to the module.</li>
+          <li>Implemented chunked streaming and transactional writes, holding memory flat across multi-GB datasets where the prior loader OOM&rsquo;d at ~200MB.</li>
+          <li>Built a strongly-typed validation layer with row-level error reporting, allowing end-users to self-correct ~25% of failed uploads without engineering intervention.</li>
+          <li>Enforced tenant-scoped data isolation and referential integrity across the ingestion path, preventing cross-tenant leakage at the query layer.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Full Stack Developer / Associate Tech Lead</span> &middot; <span class="exp-company">EpicMetry</span></div>
+          <div class="exp-date">Dec 2024 &ndash; Aug 2025</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> Remote</div>
+        <div class="exp-tech">
+          <span class="tech-tag">Laravel</span><span class="tech-tag">CodeIgniter</span><span class="tech-tag">Redis</span>
+          <span class="tech-tag">RabbitMQ</span><span class="tech-tag">SSO</span><span class="tech-tag">Claude Code</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Engineered Jalebi POS and inventory systems with Redis-backed read-through caching and SSO authentication, cutting database read load by ~40% on hot endpoints.</li>
+          <li>Built the Trade Social shipment platform admin and integrated third-party logistics APIs (LogisEye, SeaRates).</li>
+          <li>Introduced AI-assisted workflows (code review pre-checks, test scaffolding, log triage) into the team&rsquo;s daily loop, measurably shortening time-to-first-fix on incoming bug tickets.</li>
+          <li>Mentored 4 developers via structured code reviews and architecture sessions, lifting sprint completion rate from ~75% to 90%+ over two quarters.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Senior Backend Engineer</span> &middot; <span class="exp-company">Innovative Solution</span></div>
+          <div class="exp-date">Feb 2020 &ndash; Nov 2024</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> On-site</div>
+        <div class="exp-tech">
+          <span class="tech-tag">Laravel</span><span class="tech-tag">Node.js (Nest.js)</span><span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Redis</span><span class="tech-tag">RabbitMQ</span><span class="tech-tag">Microservices</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Owned backend for the Labaiik food-delivery platform with 50,000+ MAU; redesigned the order &amp; dispatch APIs around Redis and RabbitMQ, dropping p95 latency from ~800ms to ~520ms.</li>
+          <li>Built CI/CD on GitHub Actions with parallel test shards and image caching, taking the average release cycle from ~45 min to ~30 min and enabling multiple deploys per day.</li>
+          <li>Led decomposition of the monolith into independently deployable services (orders, payments, notifications), isolating payment-gateway outages from the rest of the platform.</li>
+          <li>Re-architected the order-history schema and rewrote the slowest top-10 queries, cutting average query execution time by ~25% and removing a recurring DB-CPU saturation incident.</li>
+          <li>Led Laravel v8 &rarr; v9 upgrade across the codebase with zero downtime.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Software Engineer</span> &middot; <span class="exp-company">Right Solution</span></div>
+          <div class="exp-date">May 2018 &ndash; Feb 2020</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> On-site</div>
+        <div class="exp-tech">
+          <span class="tech-tag">PHP / Laravel</span><span class="tech-tag">Symfony</span><span class="tech-tag">Vue.js</span><span class="tech-tag">MySQL</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Optimized database queries and backend logic with caching and indexing, improving overall application performance by ~25%.</li>
+          <li>Designed and implemented RESTful APIs in collaboration with front-end teams, contributing to a 15% increase in user satisfaction.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">PHP Developer</span> &middot; <span class="exp-company">Fribbit Solutions FZC</span></div>
+          <div class="exp-date">Dec 2017 &ndash; Mar 2018</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> On-site</div>
+        <div class="exp-tech">
+          <span class="tech-tag">Laravel</span><span class="tech-tag">MySQL</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Delivered high-performance web applications with focus on scalability and clean API design.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div><span class="exp-role">Web Developer</span> &middot; <span class="exp-company">Tag Technologies</span></div>
+          <div class="exp-date">Mar 2015 &ndash; Apr 2018</div>
+        </div>
+        <div class="exp-loc"><i class="fas fa-map-marker-alt"></i> On-site</div>
+        <div class="exp-tech">
+          <span class="tech-tag">Laravel</span><span class="tech-tag">CodeIgniter</span><span class="tech-tag">MySQL</span>
+        </div>
+        <ul class="exp-desc">
+          <li>Spearheaded migration of legacy monolithic applications to MVC architecture, reducing maintenance effort by ~30%.</li>
+          <li>Built internal management tools automating manual workflows, saving the operations team an average of 5 hours per week.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div class="section-title">Selected work</div>
+        <div class="section-sub">Production systems &amp; AI-assisted side projects</div>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card featured">
+          <h3><i class="fas fa-utensils"></i> Labaiik &mdash; Food Delivery</h3>
+          <p class="project-desc">Microservices-based grocery &amp; food delivery platform serving 50K+ MAU. Order &amp; dispatch APIs re-architected around Redis and RabbitMQ; p95 latency dropped from ~800ms to ~520ms.</p>
+          <div class="project-stack">
+            <span>Laravel</span><span>Node.js</span><span>MongoDB</span><span>Redis</span><span>RabbitMQ</span>
+          </div>
+        </div>
+
+        <div class="project-card featured">
+          <h3><i class="fas fa-cash-register"></i> Jalebi POS &amp; Inventory</h3>
+          <p class="project-desc">Multi-tenant POS &amp; inventory system with SSO auth and Redis-backed read-through caching. Cut DB read load by ~40% on hot endpoints; async order processing via RabbitMQ.</p>
+          <div class="project-stack">
+            <span>Laravel</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span><span>SSO</span>
+          </div>
+        </div>
+
+        <div class="project-card featured">
+          <h3><i class="fas fa-ship"></i> Trade Social &mdash; Shipment</h3>
+          <p class="project-desc">Logistics platform integrating LogisEye and SeaRates APIs for live shipment tracking, with an admin dashboard for ops teams to manage carriers and rates.</p>
+          <div class="project-stack">
+            <span>Laravel</span><span>MySQL</span><span>3rd-party APIs</span>
+          </div>
+        </div>
+
+        <div class="project-card featured">
+          <h3><i class="fas fa-database"></i> Multi-Tenant Import Pipeline</h3>
+          <p class="project-desc">Layered ingestion pipeline (parse &rarr; validate &rarr; persist) with chunked streaming, transactional writes, and row-level error feedback. Handles multi-GB datasets at constant memory.</p>
+          <div class="project-stack">
+            <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Multi-tenancy</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><i class="fas fa-file-alt"></i> AI CV Analyzer</h3>
+          <p class="project-desc">Intelligent CV parsing &amp; scoring tool built with Claude Code &amp; Google Antigravity IDE. Extracts structured skills/experience and suggests job-match scoring.</p>
+          <div class="project-stack">
+            <span>Python</span><span>FastAPI</span><span>Claude Code</span><span>Antigravity IDE</span>
+          </div>
+          <a class="project-link" href="https://github.com/aizaztag/ai-cv-analyzer" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> github.com/aizaztag/ai-cv-analyzer
+          </a>
+        </div>
+
+        <div class="project-card">
+          <h3><i class="fas fa-clock"></i> HR Time-Off Service</h3>
+          <p class="project-desc">Leave &amp; time-off management microservice built with Codex IDE. PTO requests, approval workflows, and calendar sync &mdash; fully containerized.</p>
+          <div class="project-stack">
+            <span>Node.js</span><span>Express</span><span>MongoDB</span><span>Redis</span><span>Codex IDE</span>
+          </div>
+          <a class="project-link" href="https://github.com/aizaztag/examplehr-time-off-service" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> github.com/aizaztag/examplehr-time-off-service
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ KEY ACCOMPLISHMENTS ═══ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">Key accomplishments</div>
+        <div class="section-sub">Outcomes I&rsquo;m most proud of</div>
+      </div>
+      <ul class="accomp-list">
+        <li>
+          <strong>Scalable API re-architecture</strong>
+          <p>Re-architected a critical backend service to absorb a 50% traffic spike during peak hours without degrading p95 latency.</p>
+        </li>
+        <li>
+          <strong>Performance &amp; cost optimization</strong>
+          <p>Profiling-led optimization pass (Redis caching, query rewrites, right-sized instances) yielding ~35% lower response times and ~25% lower infra spend.</p>
+        </li>
+        <li>
+          <strong>AI-assisted engineering workflow</strong>
+          <p>Embedded LLM-based code review, test scaffolding and log-triage helpers into team workflow, shortening bug-to-fix cycles and freeing senior time for architecture work.</p>
+        </li>
+        <li>
+          <strong>Technical mentorship</strong>
+          <p>Mentored junior and mid-level engineers through pairing and design reviews, producing measurable lifts in PR quality and on-call confidence.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">Education &amp; training</div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-name">Mehran University of Engineering &amp; Technology</div>
+          <div class="edu-detail">B.Sc. Software Engineering</div>
+          <div class="edu-year">Jamshoro, Pakistan</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-name">Deep Learning Specialization</div>
+          <div class="edu-detail">Coursera &middot; deeplearning.ai</div>
+          <div class="edu-year">Foundations of neural networks, optimization &amp; applied ML</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section id="contact">
+      <div class="cta">
+        <h2>Let&rsquo;s build something fast and reliable.</h2>
+        <p>Open to senior &amp; staff backend roles &mdash; remote-friendly. Happy to chat about systems, AI tooling, or both.</p>
+        <div class="hero-actions" style="justify-content: center;">
+          <a class="btn btn-primary" href="mailto:aizaz2117@gmail.com">
+            <i class="fas fa-envelope"></i> aizaz2117@gmail.com
+          </a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/aizaz-aziz-2915aa79" target="_blank" rel="noopener">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/aizaztag" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      &copy; 2026 Aizaz Aziz &middot; Built with care
+    </div>
+
+  </div>
+</body>
+</html>
